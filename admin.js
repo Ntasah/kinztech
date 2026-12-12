@@ -16,7 +16,11 @@ else message.textContent = 'Database not configured. Follow the Supabase setup i
 async function loadRegistrations() {
   dashMessage.textContent = 'Loading registrations...';
   const { data, error } = await client.from('student_registrations').select('*').order('created_at', {ascending:false});
-  if (error) { dashMessage.textContent = error.message; return; }
+  if (error) {
+  dashMessage.textContent = "Database error: " + error.message;
+  console.error("Registration loading error:", error);
+  return;
+}
   byId('countLabel').textContent = `${data.length} registration${data.length === 1 ? '' : 's'} received`;
   const tbody = byId('registrationsBody');
   if (!data.length) tbody.innerHTML = '<tr><td colspan="8" class="empty-row">No registrations yet.</td></tr>';
